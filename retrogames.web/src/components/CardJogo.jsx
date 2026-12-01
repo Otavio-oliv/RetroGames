@@ -1,36 +1,44 @@
-
 import { Link } from 'react-router-dom'
 import { formatarPreco } from '../lib/formato'
 
 function CardJogo({ jogo }) {
   return (
-    <div className="card h-100 shadow-sm">
+    <article className="card card-jogo h-100 shadow-sm">
       <div className="card-body d-flex flex-column">
-        <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-          <h5 className="card-title mb-0">{jogo.nome}</h5>
+        <div className="card-jogo__topo">
+          <span className="card-jogo__identificador">
+            GAME #{String(jogo.id).padStart(3, '0')}
+          </span>
 
           {jogo.ativo ? (
-            <span className="badge text-bg-success">Ativo</span>
+            <span className="badge card-jogo__status card-jogo__status--ativo">
+              ATIVO
+            </span>
           ) : (
-            <span className="badge text-bg-secondary">Inativo</span>
+            <span className="badge card-jogo__status card-jogo__status--inativo">
+              INATIVO
+            </span>
           )}
         </div>
 
-        <p className="text-secondary mb-2">
-          {jogo.nomePlataforma} · {jogo.anoLancamento}
+        <h3 className="card-jogo__titulo">
+          {jogo.nome}
+        </h3>
+
+        <p className="card-jogo__plataforma">
+          {jogo.nomePlataforma} <span>·</span> {jogo.anoLancamento}
         </p>
 
-        <p className="mb-2">
+        <div className="card-jogo__linha" />
+
+        <p className="card-jogo__condicao">
           <strong>Condição:</strong> {jogo.descricaoCondicao}
         </p>
 
         {jogo.generos?.length > 0 && (
-          <div className="mb-3">
+          <div className="card-jogo__generos">
             {jogo.generos.map((genero) => (
-              <span
-                key={genero}
-                className="badge text-bg-light border text-dark me-1 mb-1"
-              >
+              <span key={genero} className="card-jogo__genero">
                 {genero}
               </span>
             ))}
@@ -38,30 +46,34 @@ function CardJogo({ jogo }) {
         )}
 
         <div className="mt-auto">
-          <p className="fs-5 fw-bold text-primary mb-1">
-            {formatarPreco(jogo.preco)}
-          </p>
+          <div className="card-jogo__preco-area">
+            <span className="card-jogo__preco-legenda">PREÇO</span>
+            <p className="card-jogo__preco mb-0">
+              {formatarPreco(jogo.preco)}
+            </p>
+          </div>
 
           {jogo.estoque > 0 ? (
-            <p className="text-secondary small mb-3">
-              Estoque: {jogo.estoque}
+            <p className="card-jogo__estoque">
+              <span className="card-jogo__estoque-ponto" />
+              {jogo.estoque} {jogo.estoque === 1 ? 'unidade disponível' : 'unidades disponíveis'}
             </p>
           ) : (
-            <p className="text-danger fw-bold small mb-3">
-              <span className="badge text-bg-danger">Esgotado</span>
-              {' '}Sem unidades disponíveis
+            <p className="card-jogo__esgotado">
+              <span className="badge">ESGOTADO</span>
+              Sem unidades disponíveis
             </p>
           )}
 
           <Link
             to={`/jogos/${jogo.id}`}
-            className="btn btn-outline-primary w-100"
+            className="btn btn-outline-primary card-jogo__botao w-100"
           >
-            Ver detalhes
+            Ver detalhes <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 

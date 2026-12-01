@@ -10,6 +10,7 @@ import {
 import { obterMensagemErro } from '../../services/erros'
 
 import Paginacao from '../../components/Paginacao'
+import SelecaoPersonalizada from '../../components/SelecaoPersonalizada'
 
 import {
   Carregando,
@@ -164,7 +165,7 @@ function Jogos() {
   }
 
   return (
-    <div>
+    <div className="pagina-admin-jogos">
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
           <h1>Administração de jogos</h1>
@@ -210,23 +211,23 @@ function Jogos() {
               Plataforma
             </label>
 
-            <select
+            <SelecaoPersonalizada
               id="filtroPlataforma"
-              className="form-select"
-              value={idPlataforma}
-              onChange={(evento) => {
-                setIdPlataforma(evento.target.value)
+              label="Plataforma"
+              valor={idPlataforma}
+              placeholder="Todas as plataformas"
+              opcoes={[
+                { value: '', label: 'Todas as plataformas' },
+                ...plataformas.map((plataforma) => ({
+                  value: String(plataforma.id),
+                  label: plataforma.nome,
+                })),
+              ]}
+              aoAlterar={(valor) => {
+                setIdPlataforma(valor)
                 setPagina(1)
               }}
-            >
-              <option value="">Todas as plataformas</option>
-
-              {plataformas.map((plataforma) => (
-                <option key={plataforma.id} value={plataforma.id}>
-                  {plataforma.nome}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className="col-md-3">
@@ -234,23 +235,23 @@ function Jogos() {
               Gênero
             </label>
 
-            <select
+            <SelecaoPersonalizada
               id="filtroGenero"
-              className="form-select"
-              value={idGenero}
-              onChange={(evento) => {
-                setIdGenero(evento.target.value)
+              label="Gênero"
+              valor={idGenero}
+              placeholder="Todos os gêneros"
+              opcoes={[
+                { value: '', label: 'Todos os gêneros' },
+                ...generos.map((genero) => ({
+                  value: String(genero.id),
+                  label: genero.nome,
+                })),
+              ]}
+              aoAlterar={(valor) => {
+                setIdGenero(valor)
                 setPagina(1)
               }}
-            >
-              <option value="">Todos os gêneros</option>
-
-              {generos.map((genero) => (
-                <option key={genero.id} value={genero.id}>
-                  {genero.nome}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className="col-md-2 d-flex align-items-end">

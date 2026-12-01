@@ -38,7 +38,7 @@ function Login() {
   }
 
   return (
-    <div className="row justify-content-center">
+    <div className="pagina-autenticacao row justify-content-center">
       <div className="col-12 col-md-7 col-lg-5">
         <div className="card shadow-sm">
           <div className="card-body p-4">

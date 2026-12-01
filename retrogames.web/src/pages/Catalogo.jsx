@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 
 import CardJogo from '../components/CardJogo'
 import Paginacao from '../components/Paginacao'
+import SelecaoPersonalizada from '../components/SelecaoPersonalizada'
+
 import {
   Carregando,
   MensagemErro,
@@ -44,7 +46,6 @@ function Catalogo() {
 
   const [tentativa, setTentativa] = useState(0)
 
-  // Carrega as opções dos filtros uma única vez.
   useEffect(() => {
     let ativo = true
 
@@ -74,7 +75,6 @@ function Catalogo() {
     }
   }, [])
 
-  // Busca os jogos sempre que os filtros ou a página mudarem.
   useEffect(() => {
     let ativo = true
 
@@ -128,7 +128,6 @@ function Catalogo() {
     }
   }, [buscaUrl, idPlataforma, idGenero, pagina, tentativa])
 
-  // Atualiza um filtro na URL e retorna para a primeira página.
   function atualizarFiltro(nome, valor) {
     const novosParametros = new URLSearchParams(searchParams)
 
@@ -139,16 +138,13 @@ function Catalogo() {
     }
 
     novosParametros.set('pagina', '1')
-
     setSearchParams(novosParametros)
   }
 
-  // Aplica a busca por texto.
   function handleBuscar(event) {
     event.preventDefault()
 
     const novosParametros = new URLSearchParams(searchParams)
-
     const formulario = new FormData(event.currentTarget)
     const busca = String(formulario.get('busca') || '').trim()
 
@@ -159,16 +155,12 @@ function Catalogo() {
     }
 
     novosParametros.set('pagina', '1')
-
     setSearchParams(novosParametros)
   }
 
-  // Altera a página mantendo os filtros atuais.
   function mudarPagina(novaPagina) {
     const novosParametros = new URLSearchParams(searchParams)
-
     novosParametros.set('pagina', String(novaPagina))
-
     setSearchParams(novosParametros)
   }
 
@@ -176,21 +168,63 @@ function Catalogo() {
     setTentativa((valorAtual) => valorAtual + 1)
   }
 
+  const opcoesPlataformas = [
+    { value: '', label: 'Todas as plataformas' },
+    ...plataformas.map((plataforma) => ({
+      value: String(plataforma.id),
+      label: plataforma.nome,
+    })),
+  ]
+
+  const opcoesGeneros = [
+    { value: '', label: 'Todos os gêneros' },
+    ...generos.map((genero) => ({
+      value: String(genero.id),
+      label: genero.nome,
+    })),
+  ]
+
   return (
-    <div>
-      <div className="mb-4">
-        <h1 className="h2 fw-bold mb-2">Catálogo de Jogos</h1>
+    <div className="catalogo">
+      <section className="catalogo-hero mb-4">
+        <div className="catalogo-hero__conteudo">
+          <span className="catalogo-selo">
+            <span className="catalogo-selo__ponto" />
+            PLAYER 1 READY
+          </span>
 
-        <p className="text-secondary">
-          Explore nossa coleção de jogos clássicos.
-        </p>
-      </div>
+          <h1 className="catalogo-hero__titulo">
+            Catálogo de Jogos
+          </h1>
 
-      {/* Filtros */}
+          <p className="catalogo-hero__descricao">
+            Sua próxima aventura começa aqui. Explore os clássicos
+            e encontre seu próximo jogo favorito.
+          </p>
+
+          <div className="catalogo-hero__detalhe" aria-hidden="true">
+            <span>INSERT COIN</span>
+            <span>PRESS START</span>
+          </div>
+        </div>
+
+        <div className="catalogo-hero__sol" aria-hidden="true">
+          <span />
+        </div>
+      </section>
+
       <form
         onSubmit={handleBuscar}
-        className="card card-body shadow-sm mb-4"
+        className="card catalogo-filtros shadow-sm mb-4"
       >
+        <div className="catalogo-filtros__cabecalho">
+          <div>
+            <span className="catalogo-etiqueta">ARCADE SEARCH</span>
+            <h2 className="h5 mb-0">Encontre seu jogo</h2>
+          </div>
+          <span className="catalogo-filtros__icone" aria-hidden="true" />
+        </div>
+
         <div className="row g-3">
           <div className="col-12 col-md-6">
             <label htmlFor="busca" className="form-label">
@@ -213,22 +247,15 @@ function Catalogo() {
               Plataforma
             </label>
 
-            <select
+            <SelecaoPersonalizada
               id="plataforma"
-              className="form-select"
-              value={idPlataforma}
-              onChange={(event) =>
-                atualizarFiltro('idPlataforma', event.target.value)
+              label="Plataforma"
+              valor={idPlataforma}
+              opcoes={opcoesPlataformas}
+              aoAlterar={(valor) =>
+                atualizarFiltro('idPlataforma', valor)
               }
-            >
-              <option value="">Todas as plataformas</option>
-
-              {plataformas.map((plataforma) => (
-                <option key={plataforma.id} value={plataforma.id}>
-                  {plataforma.nome}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className="col-12 col-md-3">
@@ -236,27 +263,20 @@ function Catalogo() {
               Gênero
             </label>
 
-            <select
+            <SelecaoPersonalizada
               id="genero"
-              className="form-select"
-              value={idGenero}
-              onChange={(event) =>
-                atualizarFiltro('idGenero', event.target.value)
+              label="Gênero"
+              valor={idGenero}
+              opcoes={opcoesGeneros}
+              aoAlterar={(valor) =>
+                atualizarFiltro('idGenero', valor)
               }
-            >
-              <option value="">Todos os gêneros</option>
-
-              {generos.map((genero) => (
-                <option key={genero.id} value={genero.id}>
-                  {genero.nome}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
-          <div className="col-12 d-flex gap-2">
-            <button type="submit" className="btn btn-primary">
-              Buscar
+          <div className="col-12 d-flex flex-column flex-sm-row gap-2 catalogo-filtros__acoes">
+            <button type="submit" className="btn btn-primary catalogo-botao-buscar">
+              Buscar jogos
             </button>
 
             <button
@@ -274,13 +294,15 @@ function Catalogo() {
         <MensagemErro mensagem={`Erro ao carregar os filtros: ${erroFiltros}`} />
       )}
 
-      {/* Resultado da busca */}
-      <div className="d-flex justify-content-between align-items-center mb-3">
-        <h2 className="h5 mb-0">Jogos encontrados</h2>
+      <div className="catalogo-resultados mb-3">
+        <div>
+          <span className="catalogo-etiqueta">SELEÇÃO ARCADE</span>
+          <h2 className="h5 mb-0">Jogos encontrados</h2>
+        </div>
 
         {!carregando && !erro && (
-          <span className="text-secondary small">
-            {totalItens} {totalItens === 1 ? 'jogo encontrado' : 'jogos encontrados'}
+          <span className="catalogo-contagem">
+            {totalItens} {totalItens === 1 ? 'jogo' : 'jogos'}
           </span>
         )}
       </div>
@@ -296,7 +318,7 @@ function Catalogo() {
         <EstadoVazio mensagem="Nenhum jogo encontrado com os filtros selecionados." />
       ) : (
         <>
-          <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+          <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 catalogo-grade">
             {jogos.map((jogo) => (
               <div className="col" key={jogo.id}>
                 <CardJogo jogo={jogo} />

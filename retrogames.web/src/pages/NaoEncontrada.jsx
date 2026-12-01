@@ -2,19 +2,37 @@ import { Link } from 'react-router-dom'
 
 function NaoEncontrada() {
   return (
-    <div className="text-center py-5">
-      <h1 className="display-1 fw-bold">404</h1>
+    <main className="pagina-404">
+      <section className="pagina-404__card">
+        <span className="pagina-404__selo">
+          SYSTEM MESSAGE // ERROR
+        </span>
 
-      <h2 className="mb-3">Página não encontrada</h2>
+        <div className="pagina-404__numero">
+          404
+        </div>
 
-      <p className="text-secondary mb-4">
-        A página que você está procurando não existe.
-      </p>
+        <h1>OPS!</h1>
 
-      <Link to="/" className="btn btn-primary">
-        Voltar ao catálogo
-      </Link>
-    </div>
+        <h2>Página não encontrada</h2>
+
+        <p>
+          Parece que você saiu do mapa.
+          Essa página não existe ou foi movida para outro lugar.
+        </p>
+
+        <div className="pagina-404__acoes">
+          <Link to="/" className="btn pagina-404__botao">
+            <span aria-hidden="true">←</span>
+            Voltar ao catálogo
+          </Link>
+        </div>
+
+        <span className="pagina-404__rodape">
+          RETROGAMES
+        </span>
+      </section>
+    </main>
   )
 }
 

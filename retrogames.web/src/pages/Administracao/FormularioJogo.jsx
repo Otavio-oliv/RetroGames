@@ -18,6 +18,8 @@ import {
   MensagemErro,
 } from '../../components/MensagensEstado'
 
+import SelecaoPersonalizada from '../../components/SelecaoPersonalizada'
+
 const formularioInicial = {
   nome: '',
   descricao: '',
@@ -37,7 +39,6 @@ function FormularioJogo() {
   const estaEditando = Boolean(id)
 
   const [formulario, setFormulario] = useState(formularioInicial)
-
   const [plataformas, setPlataformas] = useState([])
   const [generos, setGeneros] = useState([])
   const [condicoes, setCondicoes] = useState([])
@@ -70,9 +71,7 @@ function FormularioJogo() {
             : Promise.resolve(null),
         ])
 
-        if (!ativo) {
-          return
-        }
+        if (!ativo) return
 
         setPlataformas(listaPlataformas)
         setGeneros(listaGeneros)
@@ -123,6 +122,16 @@ function FormularioJogo() {
     setMensagemErro('')
   }
 
+  function atualizarSelecao(nome, valor) {
+    setFormulario((atual) => ({
+      ...atual,
+      [nome]: valor,
+    }))
+
+    setErrosCampos({})
+    setMensagemErro('')
+  }
+
   function atualizarGenero(idGenero, selecionado) {
     setFormulario((atual) => {
       const idsAtuais = atual.idsGeneros
@@ -149,12 +158,9 @@ function FormularioJogo() {
   }
 
   function obterErroGeneros() {
-    const erroDireto =
-      obterErroCampo('IdsGeneros')
+    const erroDireto = obterErroCampo('IdsGeneros')
 
-    if (erroDireto) {
-      return erroDireto
-    }
+    if (erroDireto) return erroDireto
 
     const entrada = Object.entries(errosCampos).find(
       ([campo]) => campo.toLowerCase().startsWith('idsgeneros')
@@ -216,7 +222,7 @@ function FormularioJogo() {
   const erroGeneros = obterErroGeneros()
 
   return (
-    <div>
+    <div className="pagina-admin-formulario">
       <div className="mb-4">
         <h1>{estaEditando ? 'Editar jogo' : 'Novo jogo'}</h1>
 
@@ -236,130 +242,90 @@ function FormularioJogo() {
       <form onSubmit={salvar}>
         <div className="card card-body mb-4">
           <div className="mb-3">
-            <label htmlFor="nome" className="form-label">
-              Nome
-            </label>
-
+            <label htmlFor="nome" className="form-label">Nome</label>
             <input
               id="nome"
               name="nome"
               type="text"
-              className={`form-control ${
-                obterErroCampo('Nome') ? 'is-invalid' : ''
-              }`}
+              className={`form-control ${obterErroCampo('Nome') ? 'is-invalid' : ''}`}
               maxLength={150}
               required
               value={formulario.nome}
               onChange={atualizarCampo}
             />
-
             {obterErroCampo('Nome') && (
-              <div className="invalid-feedback">
-                {obterErroCampo('Nome')}
-              </div>
+              <div className="invalid-feedback">{obterErroCampo('Nome')}</div>
             )}
           </div>
 
           <div className="mb-3">
-            <label htmlFor="descricao" className="form-label">
-              Descrição
-            </label>
-
+            <label htmlFor="descricao" className="form-label">Descrição</label>
             <textarea
               id="descricao"
               name="descricao"
-              className={`form-control ${
-                obterErroCampo('Descricao') ? 'is-invalid' : ''
-              }`}
+              className={`form-control ${obterErroCampo('Descricao') ? 'is-invalid' : ''}`}
               rows="4"
               maxLength={1000}
               value={formulario.descricao}
               onChange={atualizarCampo}
             />
-
             {obterErroCampo('Descricao') && (
-              <div className="invalid-feedback">
-                {obterErroCampo('Descricao')}
-              </div>
+              <div className="invalid-feedback">{obterErroCampo('Descricao')}</div>
             )}
           </div>
 
           <div className="row g-3">
             <div className="col-md-4">
-              <label htmlFor="anoLancamento" className="form-label">
-                Ano de lançamento
-              </label>
-
+              <label htmlFor="anoLancamento" className="form-label">Ano de lançamento</label>
               <input
                 id="anoLancamento"
                 name="anoLancamento"
                 type="number"
-                className={`form-control ${
-                  obterErroCampo('AnoLancamento') ? 'is-invalid' : ''
-                }`}
+                className={`form-control ${obterErroCampo('AnoLancamento') ? 'is-invalid' : ''}`}
                 min="1970"
                 max="2100"
                 required
                 value={formulario.anoLancamento}
                 onChange={atualizarCampo}
               />
-
               {obterErroCampo('AnoLancamento') && (
-                <div className="invalid-feedback">
-                  {obterErroCampo('AnoLancamento')}
-                </div>
+                <div className="invalid-feedback">{obterErroCampo('AnoLancamento')}</div>
               )}
             </div>
 
             <div className="col-md-4">
-              <label htmlFor="preco" className="form-label">
-                Preço
-              </label>
-
+              <label htmlFor="preco" className="form-label">Preço</label>
               <input
                 id="preco"
                 name="preco"
                 type="number"
-                className={`form-control ${
-                  obterErroCampo('Preco') ? 'is-invalid' : ''
-                }`}
+                className={`form-control ${obterErroCampo('Preco') ? 'is-invalid' : ''}`}
                 min="0.01"
                 step="0.01"
                 required
                 value={formulario.preco}
                 onChange={atualizarCampo}
               />
-
               {obterErroCampo('Preco') && (
-                <div className="invalid-feedback">
-                  {obterErroCampo('Preco')}
-                </div>
+                <div className="invalid-feedback">{obterErroCampo('Preco')}</div>
               )}
             </div>
 
             <div className="col-md-4">
-              <label htmlFor="estoque" className="form-label">
-                Estoque
-              </label>
-
+              <label htmlFor="estoque" className="form-label">Estoque</label>
               <input
                 id="estoque"
                 name="estoque"
                 type="number"
-                className={`form-control ${
-                  obterErroCampo('Estoque') ? 'is-invalid' : ''
-                }`}
+                className={`form-control ${obterErroCampo('Estoque') ? 'is-invalid' : ''}`}
                 min="0"
                 step="1"
                 required
                 value={formulario.estoque}
                 onChange={atualizarCampo}
               />
-
               {obterErroCampo('Estoque') && (
-                <div className="invalid-feedback">
-                  {obterErroCampo('Estoque')}
-                </div>
+                <div className="invalid-feedback">{obterErroCampo('Estoque')}</div>
               )}
             </div>
           </div>
@@ -367,62 +333,44 @@ function FormularioJogo() {
 
         <div className="card card-body mb-4">
           <div className="mb-3">
-            <label htmlFor="idPlataforma" className="form-label">
-              Plataforma
-            </label>
+            <label htmlFor="idPlataforma" className="form-label">Plataforma</label>
 
-            <select
+            <SelecaoPersonalizada
               id="idPlataforma"
-              name="idPlataforma"
-              className={`form-select ${
-                obterErroCampo('IdPlataforma') ? 'is-invalid' : ''
-              }`}
-              required
-              value={formulario.idPlataforma}
-              onChange={atualizarCampo}
-            >
-              <option value="">Selecione uma plataforma</option>
-
-              {plataformas.map((plataforma) => (
-                <option key={plataforma.id} value={plataforma.id}>
-                  {plataforma.nome}
-                </option>
-              ))}
-            </select>
+              label="Plataforma"
+              valor={formulario.idPlataforma}
+              placeholder="Selecione uma plataforma"
+              opcoes={plataformas.map((plataforma) => ({
+                value: String(plataforma.id),
+                label: plataforma.nome,
+              }))}
+              aoAlterar={(valor) => atualizarSelecao('idPlataforma', valor)}
+            />
 
             {obterErroCampo('IdPlataforma') && (
-              <div className="invalid-feedback">
+              <div className="text-danger small mt-2">
                 {obterErroCampo('IdPlataforma')}
               </div>
             )}
           </div>
 
           <div className="mb-3">
-            <label htmlFor="idCondicaoJogo" className="form-label">
-              Condição do jogo
-            </label>
+            <label htmlFor="idCondicaoJogo" className="form-label">Condição do jogo</label>
 
-            <select
+            <SelecaoPersonalizada
               id="idCondicaoJogo"
-              name="idCondicaoJogo"
-              className={`form-select ${
-                obterErroCampo('IdCondicaoJogo') ? 'is-invalid' : ''
-              }`}
-              required
-              value={formulario.idCondicaoJogo}
-              onChange={atualizarCampo}
-            >
-              <option value="">Selecione uma condição</option>
-
-              {condicoes.map((condicao) => (
-                <option key={condicao.id} value={condicao.id}>
-                  {condicao.descricao}
-                </option>
-              ))}
-            </select>
+              label="Condição do jogo"
+              valor={formulario.idCondicaoJogo}
+              placeholder="Selecione uma condição"
+              opcoes={condicoes.map((condicao) => ({
+                value: String(condicao.id),
+                label: condicao.descricao,
+              }))}
+              aoAlterar={(valor) => atualizarSelecao('idCondicaoJogo', valor)}
+            />
 
             {obterErroCampo('IdCondicaoJogo') && (
-              <div className="invalid-feedback">
+              <div className="text-danger small mt-2">
                 {obterErroCampo('IdCondicaoJogo')}
               </div>
             )}
@@ -432,7 +380,6 @@ function FormularioJogo() {
         <div className="card card-body mb-4">
           <fieldset>
             <legend className="fs-5">Gêneros</legend>
-
             <p className="text-secondary">
               Selecione pelo menos um gênero para o jogo.
             </p>
@@ -445,14 +392,11 @@ function FormularioJogo() {
                       id={`genero-${genero.id}`}
                       type="checkbox"
                       className="form-check-input"
-                      checked={formulario.idsGeneros.includes(
-                        String(genero.id)
-                      )}
+                      checked={formulario.idsGeneros.includes(String(genero.id))}
                       onChange={(evento) =>
                         atualizarGenero(genero.id, evento.target.checked)
                       }
                     />
-
                     <label
                       htmlFor={`genero-${genero.id}`}
                       className="form-check-label"
@@ -465,9 +409,7 @@ function FormularioJogo() {
             </div>
 
             {erroGeneros && (
-              <div className="text-danger small mt-2">
-                {erroGeneros}
-              </div>
+              <div className="text-danger small mt-2">{erroGeneros}</div>
             )}
           </fieldset>
         </div>
@@ -488,7 +430,6 @@ function FormularioJogo() {
                   }))
                 }}
               />
-
               <label htmlFor="ativo" className="form-check-label">
                 Jogo ativo
               </label>

@@ -96,7 +96,7 @@ function DetalheJogo() {
     jogo.ativo && Number(jogo.estoque) > 0
 
   return (
-    <div>
+    <div className="pagina-detalhe">
       <Link to="/" className="btn btn-outline-secondary mb-4">
         &larr; Voltar ao catálogo
       </Link>
@@ -199,23 +199,25 @@ function DetalheJogo() {
                 </div>
               )}
 
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={!disponivel}
-                onClick={handleAdicionarCarrinho}
-              >
-                {disponivel
-                  ? 'Adicionar ao carrinho'
-                  : 'Indisponível para compra'}
-              </button>
+              <div className="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!disponivel}
+                  onClick={handleAdicionarCarrinho}
+                >
+                  {disponivel
+                    ? 'Adicionar ao carrinho'
+                    : 'Indisponível para compra'}
+                </button>
 
-              <Link
-                to="/carrinho"
-                className="btn btn-outline-secondary ms-2"
-              >
-                Ver carrinho
-              </Link>
+                <Link
+                  to="/carrinho"
+                  className="btn btn-outline-secondary"
+                >
+                  Ver carrinho
+                </Link>
+              </div>
             </div>
           )}
 

@@ -51,7 +51,7 @@ function Carrinho() {
 
   if (itens.length === 0) {
     return (
-      <div>
+      <div className="pagina-carrinho">
         <h1 className="h2 fw-bold mb-4">Meu carrinho</h1>
 
         <div className="card shadow-sm">
@@ -74,7 +74,7 @@ function Carrinho() {
   }
 
   return (
-    <div>
+    <div className="pagina-carrinho">
       <div className="mb-4">
         <h1 className="h2 fw-bold mb-2">Meu carrinho</h1>
 
@@ -205,7 +205,7 @@ function Carrinho() {
         </div>
 
         <div className="col-12 col-lg-4">
-          <div className="card shadow-sm">
+          <div className="card card-resumo-compra shadow-sm">
             <div className="card-body">
               <h2 className="h5 fw-bold mb-3">
                 Resumo da compra

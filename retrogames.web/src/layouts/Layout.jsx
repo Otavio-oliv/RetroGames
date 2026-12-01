@@ -30,9 +30,16 @@ function Layout() {
   return (
     <div className="d-flex flex-column min-vh-100">
       <header>
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav className="navbar navbar-expand-lg navbar-dark site-navbar">
           <div className="container">
-            <Link className="navbar-brand fw-bold" to="/">
+            <Link
+              className="navbar-brand site-brand fw-bold"
+              to="/"
+              aria-label="RetroGames - Página inicial"
+            >
+              <span className="site-brand-mark" aria-hidden="true">
+                R
+              </span>
               RetroGames
             </Link>
 
@@ -151,13 +158,19 @@ function Layout() {
         </nav>
       </header>
 
-      <main className="container flex-grow-1 py-4">
+      <main className="container site-main flex-grow-1">
         <Outlet />
       </main>
 
-      <footer className="bg-dark text-light text-center py-3 mt-auto">
+      <footer className="site-footer">
         <div className="container">
-          <small>RetroGames - Catálogo de jogos clássicos</small>
+          <p className="mb-1 fw-semibold">
+            <span className="text-light">RetroGames</span>
+            {' '}— sua coleção de jogos clássicos.
+          </p>
+          <small>
+            Reviva grandes momentos dos videogames.
+          </small>
         </div>
       </footer>
     </div>

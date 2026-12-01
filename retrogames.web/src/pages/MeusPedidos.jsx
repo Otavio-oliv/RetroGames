@@ -44,7 +44,7 @@ function MeusPedidos() {
   }, [])
 
   return (
-    <div>
+    <div className="pagina-pedidos">
       <div className="mb-4">
         <h1 className="h2 fw-bold mb-2">Meus pedidos</h1>
 
